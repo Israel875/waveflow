@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaveFlow — Desenvolvimento Web Profissional</title>
+  <meta name="description" content="Sites, Landing Pages e Sistemas Web completos. Do design ao back-end, entregamos tudo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #3dbfbf;
+      --teal-light: #5cd4d4;
+      --teal-dark: #1a6b6b;
+      --teal-glow: rgba(61,191,191,0.18);
+      --bg: #080f0e;
+      --bg2: #0d1a18;
+      --bg3: #111f1d;
+      --surface: #142220;
+      --surface2: #1a2e2b;
+      --text: #e8f4f2;
+      --text-muted: #7aa09b;
+      --text-dim: #4a706b;
+      --border: rgba(61,191,191,0.15);
+      --border-hover: rgba(61,191,191,0.4);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(8,15,14,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal-light); }
+
+    .nav-cta {
+      background: var(--teal);
+      color: #fff !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--teal-dark) !important; color: #fff !important; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 5vw 5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(61,191,191,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(92,212,212,0.06) 0%, transparent 60%);
+    }
+
+    .hero-wave {
+      position: absolute;
+      right: -100px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      color: var(--teal-light);
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--teal);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title .accent { color: var(--teal); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-weight: 400;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal-light); }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--teal-light);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* SERVICES */
+    section {
+      padding: 6rem 5vw;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 500px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      padding: 2.5rem;
+      transition: background 0.25s;
+      position: relative;
+    }
+
+    .service-card:hover { background: var(--surface); }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      background: var(--surface2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .service-icon svg { width: 22px; height: 22px; stroke: var(--teal); fill: none; stroke-width: 1.5; }
+
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 1.25rem;
+      font-size: 0.75rem;
+      color: var(--teal);
+      background: rgba(61,191,191,0.08);
+      padding: 3px 10px;
+      border-radius: 100px;
+      border: 1px solid rgba(61,191,191,0.2);
+    }
+
+    /* PORTFOLIO */
+    #portfolio { background: var(--bg2); }
+
+    .portfolio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transition: border-color 0.25s;
+    }
+
+    .portfolio-card:hover { border-color: var(--border-hover); }
+
+    .portfolio-preview {
+      background: linear-gradient(135deg, #0d2420 0%, #1a4038 100%);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portfolio-preview::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 20px,
+        rgba(61,191,191,0.03) 20px,
+        rgba(61,191,191,0.03) 21px
+      );
+    }
+
+    .portfolio-screen {
+      width: 160px;
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 12px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .screen-bar {
+      height: 6px;
+      background: var(--teal);
+      border-radius: 3px;
+      margin-bottom: 8px;
+      width: 60%;
+    }
+
+    .screen-line {
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 2px;
+      margin-bottom: 6px;
+    }
+
+    .screen-line.short { width: 70%; }
+    .screen-line.shorter { width: 45%; }
+
+    .screen-img {
+      height: 60px;
+      background: var(--surface2);
+      border-radius: 4px;
+      margin: 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-light);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+    }
+
+    .portfolio-info {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .portfolio-tag {
+      font-size: 0.75rem;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .portfolio-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .portfolio-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .tech-stack {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .tech-pill {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--teal-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: gap 0.2s;
+    }
+
+    .portfolio-link:hover { gap: 10px; }
+
+    /* PROCESS */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-step {
+      position: relative;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(61,191,191,0.12);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .process-step h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    #contato { background: var(--bg2); }
+
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%; transform: translateX(-50%);
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(61,191,191,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: #fff;
+      text-decoration: none;
+      padding: 1rem 2.5rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+    .btn-whatsapp svg { width: 22px; height: 22px; fill: #fff; }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 400;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-instagram:hover { border-color: #E1306C; color: #E1306C; }
+    .btn-instagram svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 5vw;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .footer-logo span { color: var(--teal); }
+
+    footer p {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .footer-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-instagram:hover { color: #E1306C; }
+    .footer-instagram svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      .portfolio-card { grid-template-columns: 1fr; }
+      .portfolio-preview { min-height: 200px; }
+      .cta-box { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="img/WhatsApp Image 2026-05-15 at 11.02.03.jpeg" alt="WaveFlow" style="height: 48px; width: auto;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#processo">Processo</a></li>
+      <li><a href="#contato" class="nav-cta">Orçamento</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-wave" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,300 C100,200 200,400 300,300 C400,200 500,400 600,300" fill="none" stroke="#3dbfbf" stroke-width="2"/>
+      <path d="M0,350 C100,250 200,450 300,350 C400,250 500,450 600,350" fill="none" stroke="#3dbfbf" stroke-width="1.5"/>
+      <path d="M0,250 C100,150 200,350 300,250 C400,150 500,350 600,250" fill="none" stroke="#3dbfbf" stroke-width="1"/>
+      <path d="M0,400 C100,300 200,500 300,400 C400,300 500,500 600,400" fill="none" stroke="#5cd4d4" stroke-width="1"/>
+      <path d="M0,200 C100,100 200,300 300,200 C400,100 500,300 600,200" fill="none" stroke="#5cd4d4" stroke-width="0.8"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-badges">
+        <div class="hero-badge">Desenvolvimento Web Profissional</div>
+        <div class="hero-badge">Full Stack</div>
+        <div class="hero-badge">Back-end &amp; Front-end</div>
+      </div>
+      <h1 class="hero-title">
+        Seu negócio merece<br/>
+        uma presença digital<br/>
+        <span class="accent">de verdade.</span>
+      </h1>
+      <p class="hero-sub">
+        Sites, landing pages e sistemas web completos. Do design ao back-end, entregamos tudo — para você focar no seu negócio.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5544998379408?text=Olá!%20Vim%20pelo%20site%20da%20WaveFlow%20e%20gostaria%20de%20um%20orçamento." class="btn-primary" target="_blank">
+          💬 Quero um orçamento grátis
+        </a>
+        <a href="#portfolio" class="btn-secondary">
+          Ver projetos →
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Full Stack</div>
+        </div>
+        <div>
+          <div class="stat-num">+1</div>
+          <div class="stat-label">Projeto entregue</div>
+        </div>
+        <div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">Bugs em prod</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicos">
+    <div class="section-label">O que fazemos</div>
+    <h2 class="section-title">Soluções completas<br/>para o seu negócio</h2>
+    <p class="section-sub">Do zero ao ar — criamos, desenvolvemos e entregamos projetos web de ponta a ponta.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Sites Institucionais</h3>
+        <p>Presença digital profissional que representa sua empresa com credibilidade e atrai novos clientes.</p>
+        <span class="service-tag">Design + Desenvolvimento</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Landing Pages</h3>
+        <p>Páginas focadas em conversão, criadas para transformar visitantes em clientes reais.</p>
+        <span class="service-tag">Alta conversão</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+        </div>
+        <h3>Lojas Virtuais</h3>
+        <p>E-commerce completo com pagamento integrado, gestão de produtos e notificações automáticas.</p>
+        <span class="service-tag">E-commerce</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Sistemas Web</h3>
+        <p>Sistemas personalizados — controle de estoque, gestão de tarefas, painéis administrativos e muito mais.</p>
+        <span class="service-tag">Full Stack</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <h3>Manutenção &amp; Suporte</h3>
+        <p>Seu projeto rodando sempre. Atualizações, correções e melhorias contínuas para você.</p>
+        <span class="service-tag">Suporte contínuo</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+        </div>
+        <h3>Integrações &amp; APIs</h3>
+        <p>WhatsApp, pagamentos, Google, redes sociais — integramos seu sistema com as ferramentas que você já usa.</p>
+        <span class="service-tag">Automação</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-label">Portfólio</div>
+    <h2 class="section-title">Projetos reais,<br/>resultados reais</h2>
+    <p class="section-sub">Cada projeto é entregue com atenção total aos detalhes e às necessidades do cliente.</p>
+
+    <div class="portfolio-card">
+      <div class="portfolio-preview">
+        <div class="portfolio-screen">
+          <div class="screen-bar"></div>
+          <div class="screen-line short"></div>
+          <div class="screen-img">🛍️ RA Loja</div>
+          <div class="screen-line"></div>
+          <div class="screen-line shorter"></div>
+          <div class="screen-line"></div>
+          <div class="screen-line short"></div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Case — E-commerce</div>
+        <h3>RA Loja Virtual</h3>
+        <p>Loja virtual completa criada do zero para uma cliente real. Produtos, pagamento integrado, notificações automáticas no WhatsApp e cálculo de frete dos Correios.</p>
+        <div class="tech-stack">
+          <span class="tech-pill">Next.js</span>
+          <span class="tech-pill">TypeScript</span>
+          <span class="tech-pill">Supabase</span>
+          <span class="tech-pill">InfinitePay</span>
+          <span class="tech-pill">WhatsApp API</span>
+        </div>
+        <a href="https://ravirtual.com.br" target="_blank" class="portfolio-link">
+          Visitar o site →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="processo">
+    <div class="section-label">Como trabalhamos</div>
+    <h2 class="section-title">Simples, transparente<br/>e sem surpresas</h2>
+    <p class="section-sub">Do primeiro contato à entrega, você sabe exatamente o que está acontecendo.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h4>Conversa inicial</h4>
+        <p>Entendemos seu negócio, seus objetivos e o que você precisa. Orçamento grátis e sem compromisso.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h4>Proposta &amp; prazo</h4>
+        <p>Apresentamos a proposta com escopo detalhado, prazo realista e valor transparente.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h4>Desenvolvimento</h4>
+        <p>Mãos na massa. Você acompanha o progresso e pode dar feedback durante todo o processo.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h4>Entrega &amp; suporte</h4>
+        <p>Projeto entregue, testado e no ar. Suporte pós-entrega incluído para garantir que tudo funcione.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contato">
+    <div class="cta-box">
+      <h2>Pronto para tirar seu<br/>projeto do papel?</h2>
+      <p>Fale com a gente agora mesmo. Orçamento grátis.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/5544998379408?text=Olá!%20Vim%20pelo%20site%20da%20WaveFlow%20e%20gostaria%20de%20um%20orçamento." target="_blank" class="btn-whatsapp">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp agora
+        </a>
+        <a href="https://instagram.com/waveanalyssis" target="_blank" class="btn-instagram">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          @waveanalyssis no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Wave<span>Flow</span></div>
+    <p>© 2026 WaveFlow. Todos os direitos reservados.</p>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <p style="font-size:0.8rem; color: var(--text-dim);">waveflow.world</p>
+      <a href="https://instagram.com/waveanalyssis" target="_blank" style="color: var(--text-muted); font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+        @waveanalyssis
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>
